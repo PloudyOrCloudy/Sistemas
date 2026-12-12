@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Sistemas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">S</div>
+        <div>
+          <p class="eyebrow">Repaso interactivo</p>
+          <h1>Sistemas</h1>
+        </div>
+      </div>
+      <button id="backToMenuButton" class="ports-button hidden" type="button">Menú</button>
+      <button id="portsButton" class="ports-button hidden" type="button">Ocultar puertos</button>
+      <div id="progressWrap" class="progress-wrap hidden" aria-label="Progreso del cuestionario">
+        <div class="progress-meta">
+          <span id="questionCount">Pregunta 1 de 20</span>
+          <strong id="scoreTop">0 pts</strong>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      </div>
+    </header>
+
+    <section id="mainMenu" class="menu-screen">
+      <div class="menu-intro">
+        <p class="eyebrow">Elige tu repaso</p>
+        <h2>¿Qué quieres estudiar hoy?</h2>
+        <p>Selecciona un tema para empezar una práctica interactiva.</p>
+      </div>
+      <div class="menu-options">
+        <button class="menu-option port-menu-option" type="button" data-mode="ports">
+          <span class="menu-icon" aria-hidden="true">⌘</span>
+          <span class="menu-option-copy">
+            <strong>Puertos</strong>
+            <span>Reconoce su forma y qué dispositivo se conecta en cada uno.</span>
+          </span>
+          <span class="menu-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-option frequency-menu-option" type="button" data-mode="frequency">
+          <span class="menu-icon" aria-hidden="true">×8</span>
+          <span class="menu-option-copy">
+            <strong>Datos de memoria RAM</strong>
+            <span>Deduce tipo DDR, velocidad, bus y ancho de banda desde las etiquetas.</span>
+          </span>
+          <span class="menu-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-option definitions-menu-option" type="button" data-mode="definitions">
+          <span class="menu-icon" aria-hidden="true">Aa</span>
+          <span class="menu-option-copy">
+            <strong>Definiciones</strong>
+            <span>Tipos de memoria, sistemas de archivos y gestores de arranque.</span>
+          </span>
+          <span class="menu-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-option units-menu-option" type="button" data-mode="units">
+          <span class="menu-icon" aria-hidden="true">↔</span>
+          <span class="menu-option-copy">
+            <strong>Cambios de unidades</strong>
+            <span>Resuelve conversiones de bits, bytes, frecuencias y velocidades.</span>
+          </span>
+          <span class="menu-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-option guide-menu-option" type="button" data-mode="guide">
+          <span class="menu-icon" aria-hidden="true">▤</span>
+          <span class="menu-option-copy">
+            <strong>Directorio de unidades</strong>
+            <span>Consulta los prefijos, símbolos y equivalencias rápidas.</span>
+          </span>
+          <span class="menu-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-option glossary-menu-option" type="button" data-mode="glossary">
+          <span class="menu-icon" aria-hidden="true">ABC</span>
+          <span class="menu-option-copy">
+            <strong>Glosario</strong>
+            <span>Repasa conceptos de hardware, almacenamiento y chipset.</span>
+          </span>
+          <span class="menu-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="unitGuide" class="unit-guide hidden">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow">Consulta rápida</p>
+          <h2>Directorio de unidades informáticas</h2>
+        </div>
+        <button id="guideMenuButton" class="close-button" type="button">Volver al menú</button>
+      </div>
+      <p class="guide-intro">Ojo con la letra mayúscula: <strong>b</strong> es bit y <strong>B</strong> es byte. Un byte son 8 bits.</p>
+      <div class="unit-guide-grid">
+        <article class="unit-guide-card">
+          <h3>Datos: como en los apuntes</h3>
+          <ul>
+            <li>1 kB = 1.000 B</li>
+            <li>1 MB = 1.000 kB = 1.000.000 B</li>
+            <li>1 GB = 1.000 MB</li>
+            <li>1 kb = 1.000 bit; 1 Mb = 1.000 kb</li>
+          </ul>
+        </article>
+        <article class="unit-guide-card">
+          <h3>Trampa indicada en clase</h3>
+          <ul>
+            <li>Para este temario, el profesor considera “MiB” una unidad trampa/no válida.</li>
+            <li>En los ejercicios, sigue las unidades que aparecen en los apuntes: B, KB, MB y GB.</li>
+            <li>Recuerda: b minúscula = bit; B mayúscula = byte.</li>
+          </ul>
+        </article>
+        <article class="unit-guide-card">
+          <h3>Frecuencia</h3>
+          <ul>
+            <li>1 kHz = 1.000 Hz</li>
+            <li>1 MHz = 1.000 kHz</li>
+            <li>1 GHz = 1.000 MHz</li>
+            <li>1.000 Hz = 0,001 MHz = 0,000001 GHz</li>
+          </ul>
+        </article>
+        <article class="unit-guide-card">
+          <h3>Velocidad de transferencia</h3>
+          <ul>
+            <li>bit/s (bps): bits por segundo</li>
+            <li>B/s: bytes por segundo; 1 B/s = 8 bit/s</li>
+            <li>1 Mbps = 1.000 kbps</li>
+            <li>1 MB/s = 8 Mbps (unidades decimales)</li>
+          </ul>
+        </article>
+        <article class="unit-guide-card">
+          <h3>Potencia</h3>
+          <ul>
+            <li>1 kW = 1.000 W</li>
+            <li>1 W = 1.000 mW</li>
+            <li>0,5 W = 0,0005 kW</li>
+          </ul>
+        </article>
+        <article class="unit-guide-card unit-tip">
+          <h3>Para recordar</h3>
+          <ul>
+            <li>Para pasar de bit a byte: divide entre 8.</li>
+            <li>Para pasar de byte a bit: multiplica por 8.</li>
+            <li>No confundas KB (bytes) con Kb (bits): un byte son 8 bits.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="glossaryScreen" class="unit-guide glossary-screen hidden">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow">Conceptos clave</p>
+          <h2>Glosario de Sistemas</h2>
+        </div>
+        <button id="glossaryMenuButton" class="close-button" type="button">Volver al menú</button>
+      </div>
+      <div class="glossary-grid">
+        <article class="glossary-card"><h3>CPU</h3><p>Procesador que ejecuta instrucciones y coordina operaciones del equipo.</p></article>
+        <article class="glossary-card"><h3>RAM</h3><p>Memoria de trabajo, rápida y volátil: pierde su contenido al apagar el ordenador.</p></article>
+        <article class="glossary-card"><h3>ROM</h3><p>Memoria no volátil que conserva datos aunque el equipo se apague.</p></article>
+        <article class="glossary-card"><h3>BIOS</h3><p>Firmware que inicializa el hardware y comienza el proceso de arranque.</p></article>
+        <article class="glossary-card"><h3>Gestor de arranque</h3><p>Programa que permite iniciar o elegir un sistema operativo; ejemplos de los apuntes: GRUB, LILO y GAG.</p></article>
+        <article class="glossary-card"><h3>Particionar</h3><p>Dividir LÓGICAMENTE un disco.</p></article>
+        <article class="glossary-card"><h3>Formatear</h3><p>Aplicar un sistema de archivos (FS) a una partición.</p></article>
+        <article class="glossary-card"><h3>Sistemas de archivos (FS)</h3><p>Estructura de datos para almacenar y leer datos de una partición.</p></article>
+        <article class="glossary-card"><h3>SATA interno</h3><p>Interfaz de datos para conectar unidades internas, como discos duros y SSD SATA, con la placa base.</p></article>
+        <article class="glossary-card"><h3>eSATA</h3><p>Variante de SATA diseñada para conectar almacenamiento externo mediante un puerto externo reforzado.</p></article>
+      </div>
+      <div class="bridge-comparison">
+        <h3>Puente norte y puente sur (chipsets clásicos)</h3>
+        <div class="bridge-columns">
+          <article class="bridge-card northbridge">
+            <h4>Puente norte · Northbridge</h4>
+            <p>Gestionaba las comunicaciones de alta velocidad, especialmente entre CPU, RAM y tarjeta gráfica (AGP/PCIe, según la época).</p>
+            <strong>Idea clave: componentes rápidos y cercanos a la CPU.</strong>
+          </article>
+          <article class="bridge-card southbridge">
+            <h4>Puente sur · Southbridge</h4>
+            <p>Gestionaba entradas/salidas y periféricos más lentos: USB, SATA, audio, BIOS y buses de expansión. Se comunicaba con el puente norte.</p>
+            <strong>Idea clave: conexiones y periféricos de E/S.</strong>
+          </article>
+        </div>
+        <p class="bridge-note">En equipos modernos estas funciones suelen estar integradas en la CPU y en el chipset/PCH; no siempre hay dos chips separados.</p>
+        <div class="glossary-visuals">
+          <figure class="glossary-figure">
+            <img src="assets/jerarquia-memoria.png" alt="Pirámide de jerarquía de memoria: registros, caché, memoria principal y discos. Al subir aumenta la velocidad y disminuye la capacidad.">
+            <figcaption>
+              <strong>Jerarquía de memoria.</strong>
+              Desde los registros hacia los discos aumenta la capacidad y disminuye la velocidad de acceso.
+            </figcaption>
+          </figure>
+          <figure class="glossary-figure">
+            <img src="assets/diseno-pc-john-von-neumann.png" alt="Esquema de la arquitectura de von Neumann con CPU, ALU, unidad de control, memoria principal, entrada y salida, y periféricos.">
+            <figcaption>
+              <strong>Diseño de PC de John von Neumann.</strong>
+              La CPU (ALU y unidad de control) se comunica con la memoria principal y los dispositivos de entrada/salida.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="portsGallery" class="ports-gallery hidden" aria-label="Galería visual de puertos">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow">Memoriza la forma</p>
+          <h2>Puertos del ordenador</h2>
+        </div>
+        <button id="closePortsButton" class="close-button" type="button" aria-label="Cerrar galería">Cerrar</button>
+      </div>
+      <div class="port-grid">
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto USB tipo A">
+            <rect x="18" y="33" width="144" height="44" rx="7" fill="#dfe6ef"/>
+            <rect x="30" y="43" width="120" height="24" rx="3" fill="#99aabd"/>
+            <rect x="38" y="49" width="104" height="12" rx="2" fill="#26384d"/>
+            <rect x="55" y="77" width="70" height="12" rx="4" fill="#c7d1dd"/>
+          </svg>
+          <h3>USB tipo A</h3>
+          <p>Conector rectangular. Muy usado en ratones, teclados y pendrives.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto PS/2 mini DIN">
+            <circle cx="90" cy="55" r="38" fill="#66748a"/>
+            <circle cx="90" cy="55" r="29" fill="#313d4d"/>
+            <circle cx="90" cy="55" r="10" fill="#7c8ca2"/>
+            <circle cx="70" cy="43" r="5" fill="#d8e4ef"/>
+            <circle cx="110" cy="43" r="5" fill="#d8e4ef"/>
+            <circle cx="70" cy="67" r="5" fill="#d8e4ef"/>
+            <circle cx="110" cy="67" r="5" fill="#d8e4ef"/>
+          </svg>
+          <h3>PS/2</h3>
+          <p>Conector redondo Mini-DIN de 6 pines, antiguo y morado para teclado o verde para ratón.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Conector serie DE-9, llamado habitualmente DB-9">
+            <path d="M37 24h106l-8 63H45z" fill="#75879b"/>
+            <path d="M45 31h90l-6 48H51z" fill="#dbe4ed"/>
+            <g fill="#4a5b70">
+              <circle cx="60" cy="43" r="4"/><circle cx="75" cy="43" r="4"/><circle cx="90" cy="43" r="4"/><circle cx="105" cy="43" r="4"/><circle cx="120" cy="43" r="4"/>
+              <circle cx="68" cy="61" r="4"/><circle cx="83" cy="61" r="4"/><circle cx="98" cy="61" r="4"/><circle cx="113" cy="61" r="4"/>
+            </g>
+            <circle cx="28" cy="55" r="4" fill="#8292a5"/><circle cx="152" cy="55" r="4" fill="#8292a5"/>
+          </svg>
+          <h3>DE-9 (habitualmente DB-9)</h3>
+          <p>9 pines, en dos filas. Puerto serie antiguo: podía conectar un ratón serie o un módem.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Conector DB-25 de 25 pines">
+            <path d="M29 24h122l-7 63H36z" fill="#75879b"/>
+            <path d="M37 31h106l-5 48H42z" fill="#dbe4ed"/>
+            <g fill="#4a5b70">
+              <circle cx="47" cy="42" r="3.1"/><circle cx="57" cy="42" r="3.1"/><circle cx="67" cy="42" r="3.1"/><circle cx="77" cy="42" r="3.1"/><circle cx="87" cy="42" r="3.1"/><circle cx="97" cy="42" r="3.1"/><circle cx="107" cy="42" r="3.1"/><circle cx="117" cy="42" r="3.1"/><circle cx="127" cy="42" r="3.1"/><circle cx="137" cy="42" r="3.1"/>
+              <circle cx="42" cy="56" r="3.1"/><circle cx="52" cy="56" r="3.1"/><circle cx="62" cy="56" r="3.1"/><circle cx="72" cy="56" r="3.1"/><circle cx="82" cy="56" r="3.1"/><circle cx="92" cy="56" r="3.1"/><circle cx="102" cy="56" r="3.1"/><circle cx="112" cy="56" r="3.1"/><circle cx="122" cy="56" r="3.1"/><circle cx="132" cy="56" r="3.1"/>
+              <circle cx="47" cy="70" r="3.1"/><circle cx="57" cy="70" r="3.1"/><circle cx="67" cy="70" r="3.1"/><circle cx="77" cy="70" r="3.1"/><circle cx="87" cy="70" r="3.1"/>
+            </g>
+            <circle cx="21" cy="55" r="4" fill="#8292a5"/><circle cx="159" cy="55" r="4" fill="#8292a5"/>
+          </svg>
+          <h3>DB-25</h3>
+          <p>25 pines, en dos filas. Muy habitual como puerto paralelo para impresoras; también existieron versiones serie.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto VGA azul">
+            <rect x="24" y="22" width="132" height="66" rx="7" fill="#315b86"/>
+            <rect x="34" y="32" width="112" height="46" rx="5" fill="#bcd0df"/>
+            <g fill="#4d6680">
+              <circle cx="52" cy="44" r="4"/><circle cx="68" cy="44" r="4"/><circle cx="84" cy="44" r="4"/><circle cx="100" cy="44" r="4"/><circle cx="116" cy="44" r="4"/>
+              <circle cx="60" cy="58" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="92" cy="58" r="4"/><circle cx="108" cy="58" r="4"/><circle cx="124" cy="58" r="4"/>
+              <circle cx="52" cy="72" r="4"/><circle cx="68" cy="72" r="4"/><circle cx="84" cy="72" r="4"/><circle cx="100" cy="72" r="4"/><circle cx="116" cy="72" r="4"/>
+            </g>
+          </svg>
+          <h3>DE-15 (VGA; suele llamarse DB-15)</h3>
+          <p>15 contactos en tres filas. Salida de vídeo analógico para conectar un monitor VGA. No es el puerto serie.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto DVI blanco">
+            <rect x="22" y="27" width="136" height="56" rx="5" fill="#edf2f6"/>
+            <rect x="32" y="37" width="116" height="36" rx="3" fill="#c4cfda"/>
+            <g fill="#62758a">
+              <circle cx="48" cy="48" r="4"/><circle cx="48" cy="62" r="4"/>
+              <circle cx="62" cy="48" r="4"/><circle cx="62" cy="62" r="4"/>
+              <circle cx="76" cy="48" r="4"/><circle cx="76" cy="62" r="4"/>
+              <circle cx="90" cy="48" r="4"/><circle cx="90" cy="62" r="4"/>
+              <circle cx="104" cy="48" r="4"/><circle cx="104" cy="62" r="4"/>
+            </g>
+          </svg>
+          <h3>DVI</h3>
+          <p>Conector rectangular para vídeo digital o analógico, con tornillos a los lados.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto HDMI">
+            <path d="M34 43h112l-16 30H50z" fill="#26384d"/>
+            <path d="M48 49h84l-8 16H56z" fill="#b9c7d5"/>
+            <rect x="61" y="54" width="58" height="6" rx="3" fill="#e9eef4"/>
+          </svg>
+          <h3>HDMI</h3>
+          <p>Conector plano y trapezoidal. Transmite vídeo y audio digital.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto audio de 3.5 milímetros">
+            <circle cx="90" cy="55" r="38" fill="#1e2a39"/>
+            <circle cx="90" cy="55" r="25" fill="#f2b83b"/>
+            <circle cx="90" cy="55" r="9" fill="#1e2a39"/>
+            <circle cx="90" cy="55" r="4" fill="#f5c95f"/>
+          </svg>
+          <h3>Audio jack 3.5 mm</h3>
+          <p>Conector circular. Los colores suelen indicar entrada, salida o micro.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto de red RJ45">
+            <rect x="22" y="31" width="136" height="52" rx="8" fill="#dce6ef"/>
+            <rect x="36" y="43" width="108" height="28" rx="5" fill="#879bab"/>
+            <g fill="#29394a">
+              <rect x="50" y="48" width="6" height="18" rx="2"/><rect x="61" y="48" width="6" height="18" rx="2"/>
+              <rect x="72" y="48" width="6" height="18" rx="2"/><rect x="83" y="48" width="6" height="18" rx="2"/>
+              <rect x="94" y="48" width="6" height="18" rx="2"/><rect x="105" y="48" width="6" height="18" rx="2"/>
+              <rect x="116" y="48" width="6" height="18" rx="2"/>
+            </g>
+          </svg>
+          <h3>RJ-45 / Ethernet</h3>
+          <p>Puerto de red más ancho que un conector telefónico. Puede tener LEDs.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto USB tipo C">
+            <rect x="20" y="39" width="140" height="32" rx="16" fill="#dfe6ef"/>
+            <rect x="34" y="45" width="112" height="20" rx="10" fill="#26384d"/>
+            <g fill="#99aabd">
+              <circle cx="52" cy="55" r="3"/><circle cx="64" cy="55" r="3"/><circle cx="76" cy="55" r="3"/>
+              <circle cx="104" cy="55" r="3"/><circle cx="116" cy="55" r="3"/><circle cx="128" cy="55" r="3"/>
+            </g>
+          </svg>
+          <h3>USB tipo C</h3>
+          <p>Conector pequeño y ovalado reversible. Sirve para datos, carga o vídeo según el dispositivo.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Conector interno SATA de datos de 7 pines">
+            <rect x="37" y="27" width="106" height="58" rx="8" fill="#8798aa"/>
+            <path d="M49 39h82v29H49z" fill="#25364a"/>
+            <path d="M49 39h66v7H49z" fill="#c6d1dc"/>
+            <g fill="#e5b94c">
+              <rect x="57" y="52" width="6" height="11" rx="1"/><rect x="67" y="52" width="6" height="11" rx="1"/>
+              <rect x="77" y="52" width="6" height="11" rx="1"/><rect x="87" y="52" width="6" height="11" rx="1"/>
+              <rect x="97" y="52" width="6" height="11" rx="1"/><rect x="107" y="52" width="6" height="11" rx="1"/>
+              <rect x="117" y="52" width="6" height="11" rx="1"/>
+            </g>
+            <path d="M45 77h90v8H45z" fill="#66798d"/>
+          </svg>
+          <h3>SATA interno (7 pines)</h3>
+          <p>Conecta dentro del equipo el cable de datos entre la placa base y un HDD, SSD o unidad óptica SATA.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto externo eSATA">
+            <path d="M28 34h124v42H28z" fill="#bbc7d3"/>
+            <path d="M39 42h102v27H39z" fill="#293b50"/>
+            <path d="M47 48h86v14H47z" fill="#8194a8"/>
+            <g fill="#e5b94c">
+              <rect x="55" y="52" width="7" height="7" rx="1"/><rect x="66" y="52" width="7" height="7" rx="1"/>
+              <rect x="77" y="52" width="7" height="7" rx="1"/><rect x="88" y="52" width="7" height="7" rx="1"/>
+              <rect x="99" y="52" width="7" height="7" rx="1"/><rect x="110" y="52" width="7" height="7" rx="1"/>
+              <rect x="121" y="52" width="7" height="7" rx="1"/>
+            </g>
+          </svg>
+          <h3>eSATA (externo)</h3>
+          <p>Puerto externo para conectar almacenamiento SATA. Es distinto del conector SATA interno y no suele aportar alimentación.</p>
+        </article>
+      </div>
+      <div class="device-practice">
+        <div class="device-practice-heading">
+          <p class="eyebrow">Mini prueba</p>
+          <h2>¿Qué puedes conectar aquí?</h2>
+          <p>Elige una opción en cada puerto.</p>
+          <p class="db-note"><strong>Nota:</strong> “DB-9” y “DB-15” se dicen habitualmente, aunque los nombres de carcasa correctos suelen ser DE-9 y DE-15. Importa distinguir el número de pines y el uso.</p>
+        </div>
+        <div id="deviceChoices" class="device-choices"></div>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="quiz-card" aria-live="polite">
+      <div class="category-row">
+        <span id="categoryBadge" class="category-badge">Hardware</span>
+        <span id="difficultyBadge" class="difficulty-badge">Nivel 1</span>
+      </div>
+
+      <h2 id="questionText" class="question"></h2>
+      <div id="formulaNotice" class="formula-notice hidden"></div>
+      <div id="answers" class="answers"></div>
+
+      <div class="card-footer">
+        <span id="streakText" class="streak">Racha: 0</span>
+        <button id="nextButton" class="primary-button" type="button" disabled>Siguiente</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="result-card hidden">
+      <div class="result-icon" aria-hidden="true">🏆</div>
+      <p class="eyebrow">Resultado final</p>
+      <h2 id="resultTitle">¡Buen trabajo!</h2>
+      <p id="resultMessage" class="result-message"></p>
+      <div class="result-stats">
+        <div><strong id="finalScore">0</strong><span>puntos</span></div>
+        <div><strong id="correctAnswers">0/20</strong><span>aciertos</span></div>
+        <div><strong id="bestStreak">0</strong><span>racha máxima</span></div>
+      </div>
+      <button id="restartButton" class="primary-button" type="button">Jugar otra vez</button>
+      <button id="resultMenuButton" class="secondary-button" type="button">Volver al menú</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
