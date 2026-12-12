@@ -37,8 +37,16 @@
         <button class="menu-option port-menu-option" type="button" data-mode="ports">
           <span class="menu-icon" aria-hidden="true">⌘</span>
           <span class="menu-option-copy">
-            <strong>Puertos</strong>
-            <span>Reconoce su forma y qué dispositivo se conecta en cada uno.</span>
+            <strong>Puertos externos</strong>
+            <span>Reconoce puertos externos, conectores de almacenamiento y periféricos.</span>
+          </span>
+          <span class="menu-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-option port-menu-option" type="button" data-mode="internalPorts">
+          <span class="menu-icon" aria-hidden="true">⌂</span>
+          <span class="menu-option-copy">
+            <strong>Puertos internos</strong>
+            <span>Sockets, puentes norte y sur, y conectores de alimentación.</span>
           </span>
           <span class="menu-arrow" aria-hidden="true">→</span>
         </button>
@@ -207,7 +215,7 @@
       <div class="gallery-heading">
         <div>
           <p class="eyebrow">Memoriza la forma</p>
-          <h2>Puertos del ordenador</h2>
+          <h2>Puertos externos del ordenador</h2>
         </div>
         <button id="closePortsButton" class="close-button" type="button" aria-label="Cerrar galería">Cerrar</button>
       </div>
@@ -318,6 +326,46 @@
         </article>
 
         <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Conectores RCA de audio y vídeo">
+            <g>
+              <circle cx="58" cy="55" r="25" fill="#fff0cf" stroke="#d49a36" stroke-width="3"/>
+              <circle cx="58" cy="55" r="9" fill="#d78b18"/>
+              <circle cx="122" cy="55" r="25" fill="#e6f1ff" stroke="#6a9bcb" stroke-width="3"/>
+              <circle cx="122" cy="55" r="9" fill="#3f79a7"/>
+            </g>
+            <text x="58" y="94" text-anchor="middle" fill="#70521f" font-size="12" font-weight="bold">R / L</text>
+          </svg>
+          <h3>RCA / cinch</h3>
+          <p>Conectores circulares con clavija central. Rojo y blanco llevan audio estéreo; amarillo suele ser vídeo compuesto.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Salida óptica de audio TOSLINK">
+            <rect x="32" y="25" width="116" height="60" rx="10" fill="#dfe6ef"/>
+            <path d="M55 42h70v36H55z" fill="#26384d"/>
+            <path d="M68 50h44v20H68z" fill="#f1c27d"/>
+            <circle cx="90" cy="60" r="6" fill="#ef6b57"/>
+          </svg>
+          <h3>Salida óptica / TOSLINK</h3>
+          <p>Entrada o salida de audio digital mediante luz. Se reconoce por una ventana cuadrada oscura y una tapa protectora.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Conector FireWire">
+            <rect x="32" y="27" width="116" height="56" rx="8" fill="#9eabb9"/>
+            <path d="M48 39h84v32H48z" fill="#29394a"/>
+            <path d="M54 48h72v14H54z" fill="#c9d4de"/>
+            <g fill="#44566a">
+              <rect x="64" y="50" width="6" height="10"/><rect x="76" y="50" width="6" height="10"/>
+              <rect x="88" y="50" width="6" height="10"/><rect x="100" y="50" width="6" height="10"/>
+              <rect x="112" y="50" width="6" height="10"/>
+            </g>
+          </svg>
+          <h3>FireWire / IEEE 1394</h3>
+          <p>Conector plano con forma de L o trapecio, más ancho que USB-C. Se utilizó para vídeo y periféricos rápidos.</p>
+        </article>
+
+        <article class="port-card">
           <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto de red RJ45">
             <rect x="22" y="31" width="136" height="52" rx="8" fill="#dce6ef"/>
             <rect x="36" y="43" width="108" height="28" rx="5" fill="#879bab"/>
@@ -375,7 +423,23 @@
             </g>
           </svg>
           <h3>eSATA (externo)</h3>
-          <p>Puerto externo para conectar almacenamiento SATA. Es distinto del conector SATA interno y no suele aportar alimentación.</p>
+          <p>Datos externos. Es parecido al SATA interno, pero su conector es reforzado y no lleva alimentación eléctrica.</p>
+        </article>
+
+        <article class="port-card">
+          <svg class="port-visual" viewBox="0 0 180 110" role="img" aria-label="Puerto externo eSATAp combinado con alimentación">
+            <rect x="20" y="32" width="140" height="46" rx="8" fill="#d0d9e4"/>
+            <rect x="31" y="40" width="118" height="30" rx="5" fill="#26384d"/>
+            <rect x="42" y="47" width="70" height="16" rx="3" fill="#8194a8"/>
+            <g fill="#e5b94c">
+              <rect x="49" y="51" width="6" height="8" rx="1"/><rect x="59" y="51" width="6" height="8" rx="1"/>
+              <rect x="69" y="51" width="6" height="8" rx="1"/><rect x="79" y="51" width="6" height="8" rx="1"/>
+              <rect x="89" y="51" width="6" height="8" rx="1"/><rect x="99" y="51" width="6" height="8" rx="1"/>
+            </g>
+            <circle cx="128" cy="55" r="7" fill="#ef4663"/>
+          </svg>
+          <h3>eSATAp / eSATA + USB</h3>
+          <p>Puerto externo combinado: transmite datos SATA y puede aportar alimentación. Es más ancho que SATA/eSATA y puede mostrar contactos adicionales.</p>
         </article>
       </div>
       <div class="device-practice">
@@ -386,6 +450,49 @@
           <p class="db-note"><strong>Nota:</strong> “DB-9” y “DB-15” se dicen habitualmente, aunque los nombres de carcasa correctos suelen ser DE-9 y DE-15. Importa distinguir el número de pines y el uso.</p>
         </div>
         <div id="deviceChoices" class="device-choices"></div>
+      </div>
+    </section>
+
+    <section id="internalPortsGallery" class="ports-gallery hidden" aria-label="Galería visual de puertos internos">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow">Dentro de la placa base</p>
+          <h2>Puertos internos</h2>
+        </div>
+        <button id="closeInternalPortsButton" class="close-button" type="button" aria-label="Cerrar galería">Cerrar</button>
+      </div>
+      <div class="port-grid">
+        <article class="port-card">
+          <img class="port-photo" src="assets/puertos-internos-sockets.png" alt="Diferentes sockets PGA y LGA de procesadores AMD e Intel">
+          <h3>Sockets del procesador</h3>
+          <p>PGA recibe patillas en el procesador; LGA coloca los contactos en la placa base. AMD usa PGA AM4 y LGA AM5; Intel usa LGA 1700.</p>
+        </article>
+
+        <article class="port-card">
+          <img class="port-photo" src="assets/puertos-internos-puente-norte.png" alt="Placa base donde se pueden observar el socket, la memoria RAM y los slots rápidos del puente norte">
+          <h3>Puente norte</h3>
+          <p>Comunica CPU, memoria RAM, BIOS y slots rápidos. Usaba PCI Express; las placas antiguas podían incluir AGP.</p>
+        </article>
+
+        <article class="port-card">
+          <img class="port-photo" src="assets/puertos-internos-puente-sur.png" alt="Conectores IDE, SATA, PCI, pila y disquetera sobre una placa base">
+          <h3>Puente sur</h3>
+          <p>Gestiona periféricos y buses más lentos: conector IDE/disquetera, pila, slots PCI, ISA y conectores SATA.</p>
+        </article>
+
+        <article class="port-card">
+          <img class="port-photo" src="assets/puertos-internos-atx.png" alt="Conectores reales ATX de 20 y 24 pines y alimentación auxiliar de la CPU">
+          <h3>Conectores ATX</h3>
+          <p>ATX 24 pines alimenta la placa base; ATX 12 V suele tener 4 u 8 pines y alimenta la CPU. ATX 20 pines pertenece a placas antiguas.</p>
+        </article>
+      </div>
+      <div class="device-practice">
+        <div class="device-practice-heading">
+          <p class="eyebrow">Mini prueba</p>
+          <h2>Identifica los puertos internos</h2>
+          <p>Relaciona cada elemento con su función principal.</p>
+        </div>
+        <div id="internalDeviceChoices" class="device-choices"></div>
       </div>
     </section>
 

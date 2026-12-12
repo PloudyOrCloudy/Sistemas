@@ -457,8 +457,11 @@ const backToMenuButton = document.getElementById("backToMenuButton");
 const portsButton = document.getElementById("portsButton");
 const closePortsButton = document.getElementById("closePortsButton");
 const portsGallery = document.getElementById("portsGallery");
+const internalPortsGallery = document.getElementById("internalPortsGallery");
+const closeInternalPortsButton = document.getElementById("closeInternalPortsButton");
 const formulaNotice = document.getElementById("formulaNotice");
 const deviceChoices = document.getElementById("deviceChoices");
+const internalDeviceChoices = document.getElementById("internalDeviceChoices");
 
 const portDevices = [
   { port: "USB tipo A", correct: "Pendrive o ratón", options: ["Pendrive o ratón", "Pantalla VGA", "Altavoz analógico", "Impresora paralela"] },
@@ -469,10 +472,29 @@ const portDevices = [
   { port: "DVI", correct: "Monitor digital o analógico", options: ["Monitor digital o analógico", "Ratón serie", "Teclado PS/2", "Auriculares"] },
   { port: "HDMI", correct: "Monitor o televisión", options: ["Monitor o televisión", "Ratón serie", "RJ-45", "Altavoz analógico"] },
   { port: "Audio jack 3.5 mm", correct: "Auriculares o micro", options: ["Auriculares o micro", "Monitor VGA", "Pendrive", "Teclado antiguo"] },
+  { port: "RCA / cinch", correct: "Audio estéreo o vídeo compuesto", options: ["Audio estéreo o vídeo compuesto", "Red Ethernet", "Almacenamiento SATA", "Ratón PS/2"] },
+  { port: "Salida óptica / TOSLINK", correct: "Audio digital por fibra óptica", options: ["Audio digital por fibra óptica", "Vídeo VGA", "Pendrive", "Cable telefónico"] },
+  { port: "FireWire / IEEE 1394", correct: "Vídeo o periférico antiguo rápido", options: ["Vídeo o periférico antiguo rápido", "Cable Ethernet", "Monitor HDMI", "Unidad SATA interna"] },
   { port: "RJ-45 / Ethernet", correct: "Cable de red", options: ["Cable de red", "Cable de vídeo VGA", "Ratón PS/2", "Tarjeta de sonido"] },
   { port: "USB tipo C", correct: "Carga, datos o vídeo", options: ["Carga, datos o vídeo", "Monitor DVI antiguo", "Ratón PS/2", "Audio RCA"] },
   { port: "SATA interno (7 pines)", correct: "HDD o SSD interno (cable de datos)", options: ["HDD o SSD interno (cable de datos)", "Disco externo por eSATA", "Monitor VGA", "Teclado PS/2"] },
-  { port: "eSATA externo", correct: "Unidad de almacenamiento externa", options: ["Unidad de almacenamiento externa", "RAM interna", "Monitor DVI", "Ratón serie"] }
+  { port: "eSATA externo", correct: "Unidad SATA externa sin alimentación", options: ["Unidad SATA externa sin alimentación", "Unidad alimentada por el puerto", "RAM interna", "Ratón serie"] },
+  { port: "eSATAp externo", correct: "Unidad externa con datos y alimentación", options: ["Unidad externa con datos y alimentación", "Datos externos sin alimentación", "Cable paralelo", "Monitor VGA"] }
+];
+
+const internalPortDevices = [
+  { port: "Socket PGA", correct: "Procesador con patillas que se insertan en la placa", options: ["Procesador con patillas que se insertan en la placa", "Memoria RAM", "Disco SATA", "Fuente de alimentación"] },
+  { port: "Socket LGA", correct: "Procesador con contactos que quedan sobre el socket", options: ["Procesador con contactos que quedan sobre el socket", "Tarjeta gráfica PCIe", "Cable IDE", "Pila CMOS"] },
+  { port: "AMD AM4", correct: "Socket PGA compatible con varios procesadores AMD", options: ["Socket PGA compatible con varios procesadores AMD", "Socket LGA Intel", "Puerto SATA", "Conector ATX 20"] },
+  { port: "AMD AM5", correct: "Socket LGA moderno para procesadores AMD", options: ["Socket LGA moderno para procesadores AMD", "Socket PGA antiguo Intel", "Slot ISA", "Conector IDE"] },
+  { port: "Intel LGA 1700", correct: "Socket LGA compatible con procesadores Intel actuales", options: ["Socket LGA compatible con procesadores Intel actuales", "Socket PGA AMD", "Disquetera", "Puerto HDMI"] },
+  { port: "Puente norte", correct: "Comunica CPU, RAM y slots rápidos", options: ["Comunica CPU, RAM y slots rápidos", "Gestiona solo USB", "Solo alimenta discos", "Controla el audio externo"] },
+  { port: "Puente sur", correct: "Gestiona periféricos, SATA, PCI, ISA e IDE", options: ["Gestiona periféricos, SATA, PCI, ISA e IDE", "Conecta directamente CPU y caché", "Sustituye a la RAM", "Alimenta el socket"] },
+  { port: "Conector IDE", correct: "Cable plano para discos o unidades ópticas antiguas", options: ["Cable plano para discos o unidades ópticas antiguas", "Memoria DDR", "Vídeo HDMI", "Cable de red"] },
+  { port: "Conector SATA interno", correct: "Cable de datos para HDD, SSD o unidad óptica", options: ["Cable de datos para HDD, SSD o unidad óptica", "Cable ATX de 24 pines", "Monitor VGA", "Pila CMOS"] },
+  { port: "Slot PCI / PCIe", correct: "Alojamiento de tarjetas internas", options: ["Alojamiento de tarjetas internas", "Conector externo Ethernet", "Socket del procesador", "Fuente de alimentación"] },
+  { port: "ATX 24 pines", correct: "Alimentación principal de la placa base", options: ["Alimentación principal de la placa base", "Alimentación solo de la CPU", "Datos SATA", "Vídeo PCI"] },
+  { port: "ATX 12 V", correct: "Alimentación auxiliar del procesador", options: ["Alimentación auxiliar del procesador", "Alimentación de los altavoces", "Datos IDE", "Señal VGA"] }
 ];
 
 function renderDeviceChoices() {
@@ -505,6 +527,39 @@ function renderDeviceChoices() {
     });
 
     deviceChoices.appendChild(card);
+  });
+}
+
+function renderInternalDeviceChoices() {
+  internalDeviceChoices.innerHTML = "";
+  internalPortDevices.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "device-choice";
+    card.innerHTML = `<h3>${item.port}</h3><div class="device-options"></div>`;
+    const optionsElement = card.querySelector(".device-options");
+
+    shuffle(item.options).forEach((option) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "device-option";
+      button.textContent = option;
+      button.addEventListener("click", () => {
+        if (card.dataset.answered === "true") return;
+        card.dataset.answered = "true";
+        [...optionsElement.querySelectorAll(".device-option")].forEach((optionButton) => {
+          optionButton.disabled = true;
+          if (optionButton.textContent === item.correct) {
+            optionButton.classList.add("correct");
+          }
+        });
+        if (option !== item.correct) {
+          button.classList.add("incorrect");
+        }
+      });
+      optionsElement.appendChild(button);
+    });
+
+    internalDeviceChoices.appendChild(card);
   });
 }
 
@@ -587,6 +642,7 @@ function showResults() {
   quizScreen.classList.add("hidden");
   resultScreen.classList.remove("hidden");
   portsGallery.classList.add("hidden");
+  internalPortsGallery.classList.add("hidden");
   portsButton.classList.add("hidden");
   document.getElementById("finalScore").textContent = score;
   document.getElementById("correctAnswers").textContent = `${getCorrectCount()}/${activeQuestions.length}`;
@@ -633,6 +689,11 @@ restartButton.addEventListener("click", () => {
     portsButton.classList.remove("hidden");
     portsButton.textContent = "Ocultar puertos";
     renderDeviceChoices();
+  } else if (activeMode === "internalPorts") {
+    internalPortsGallery.classList.remove("hidden");
+    portsButton.classList.remove("hidden");
+    portsButton.textContent = "Ocultar puertos";
+    renderInternalDeviceChoices();
   }
   activeQuestions = shuffle(activeQuestions);
   renderQuestion();
@@ -645,6 +706,7 @@ function startMode(mode) {
     quizScreen.classList.add("hidden");
     resultScreen.classList.add("hidden");
     portsGallery.classList.add("hidden");
+    internalPortsGallery.classList.add("hidden");
     unitGuide.classList.toggle("hidden", mode !== "guide");
     glossaryScreen.classList.toggle("hidden", mode !== "glossary");
     progressWrap.classList.add("hidden");
@@ -655,8 +717,15 @@ function startMode(mode) {
 
   if (mode === "ports") {
     activeQuestions = portDevices.map((item) => ({
-      category: "Puertos",
+      category: "Puertos externos",
       question: `¿Qué dispositivo o cable conectarías al puerto ${item.port}?`,
+      answers: item.options,
+      correct: item.options.indexOf(item.correct)
+    }));
+  } else if (mode === "internalPorts") {
+    activeQuestions = internalPortDevices.map((item) => ({
+      category: "Puertos internos",
+      question: `¿Cuál es la función del elemento ${item.port}?`,
       answers: item.options,
       correct: item.options.indexOf(item.correct)
     }));
@@ -681,12 +750,17 @@ function startMode(mode) {
   progressWrap.classList.remove("hidden");
   backToMenuButton.classList.remove("hidden");
   portsGallery.classList.toggle("hidden", mode !== "ports");
-  portsButton.classList.toggle("hidden", mode !== "ports");
+  internalPortsGallery.classList.toggle("hidden", mode !== "internalPorts");
+  portsButton.classList.toggle("hidden", mode !== "ports" && mode !== "internalPorts");
   if (mode === "ports") {
     portsButton.textContent = "Ocultar puertos";
     renderDeviceChoices();
+  } else if (mode === "internalPorts") {
+    portsButton.textContent = "Ocultar puertos";
+    renderInternalDeviceChoices();
   } else {
     portsGallery.classList.add("hidden");
+    internalPortsGallery.classList.add("hidden");
   }
   renderQuestion();
 }
@@ -698,21 +772,28 @@ function returnToMenu() {
   quizScreen.classList.add("hidden");
   resultScreen.classList.add("hidden");
   portsGallery.classList.add("hidden");
+  internalPortsGallery.classList.add("hidden");
   progressWrap.classList.add("hidden");
   backToMenuButton.classList.add("hidden");
   portsButton.classList.add("hidden");
 }
 
 portsButton.addEventListener("click", () => {
-  portsGallery.classList.toggle("hidden");
-  portsButton.textContent = portsGallery.classList.contains("hidden") ? "Ver puertos" : "Ocultar puertos";
-  if (!portsGallery.classList.contains("hidden")) {
-    portsGallery.scrollIntoView({ behavior: "smooth", block: "start" });
+  const gallery = activeMode === "internalPorts" ? internalPortsGallery : portsGallery;
+  gallery.classList.toggle("hidden");
+  portsButton.textContent = gallery.classList.contains("hidden") ? "Ver puertos" : "Ocultar puertos";
+  if (!gallery.classList.contains("hidden")) {
+    gallery.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 });
 
 closePortsButton.addEventListener("click", () => {
   portsGallery.classList.add("hidden");
+  portsButton.textContent = "Ver puertos";
+});
+
+closeInternalPortsButton.addEventListener("click", () => {
+  internalPortsGallery.classList.add("hidden");
   portsButton.textContent = "Ver puertos";
 });
 
