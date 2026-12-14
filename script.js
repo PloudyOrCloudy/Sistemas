@@ -311,7 +311,7 @@ const unitQuestions = [
   {
     category: "Trampa de los apuntes",
     question: "Según la convención indicada por tu profesor, ¿qué unidad debes considerar una trampa/no válida?",
-    answers: ["MiB", "MB", "GB", "B"],
+    answers: ["Mib", "MB", "GB", "B"],
     correct: 0,
     formula: "Para este temario, sigue el criterio del profesor: considera MiB una trampa y utiliza las unidades de los apuntes."
   }
